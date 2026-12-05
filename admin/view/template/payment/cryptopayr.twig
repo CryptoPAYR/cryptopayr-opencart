@@ -1,0 +1,138 @@
+{{ header }}{{ column_left }}
+<div id="content">
+    <div class="page-header">
+        <div class="container-fluid">
+            <div class="float-end">
+                <button type="submit" form="form-payment" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary">
+                    <i class="fa fa-save"></i>
+                </button>
+                <a href="{{ cancel }}" data-bs-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default">
+                    <i class="fa fa-reply"></i>
+                </a>
+            </div>
+            <h1>{{ heading_title }}</h1>
+            <ol class="breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div id="alert"></div>
+        <div class="card">
+            <div class="card-header"><i class="fa fa-pencil"></i> {{ text_edit }}</div>
+            <div class="card-body">
+                <form id="form-payment" action="{{ action }}" method="post" data-oc-toggle="ajax">
+
+                    <p><a href="https://cryptopayr.com/auth/register" target="_blank">{{ text_signup }}</a></p>
+
+                    <div class="row mb-3 required">
+                        <label class="col-sm-2 col-form-label" for="input-api-key">{{ entry_api_key }}</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="payment_cryptopayr_api_key" value="{{ payment_cryptopayr_api_key }}" id="input-api-key" class="form-control" autocomplete="off">
+                            <div class="form-text">{{ text_api_key_help }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-url">{{ entry_url }}</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="payment_cryptopayr_url" value="{{ payment_cryptopayr_url }}" id="input-url" class="form-control" placeholder="https://cryptopayr.com">
+                            <div class="form-text">{{ text_url_help }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-title">{{ entry_title }}</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="payment_cryptopayr_title" value="{{ payment_cryptopayr_title }}" id="input-title" placeholder="{{ heading_title }}" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-callback">{{ entry_callback }}</label>
+                        <div class="col-sm-10">
+                            <input type="text" value="{{ callback_url }}" id="input-callback" class="form-control" readonly onclick="this.select();">
+                            <div class="form-text">{{ text_callback_help }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-order-status">{{ entry_order_status }}</label>
+                        <div class="col-sm-10">
+                            <select name="payment_cryptopayr_order_status_id" id="input-order-status" class="form-select">
+                                {% for order_status in order_statuses %}
+                                    <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_cryptopayr_order_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-paid-status">{{ entry_paid_status }}</label>
+                        <div class="col-sm-10">
+                            <select name="payment_cryptopayr_paid_status_id" id="input-paid-status" class="form-select">
+                                {% for order_status in order_statuses %}
+                                    <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_cryptopayr_paid_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-refunded-status">{{ entry_refunded_status }}</label>
+                        <div class="col-sm-10">
+                            <select name="payment_cryptopayr_refunded_status_id" id="input-refunded-status" class="form-select">
+                                {% for order_status in order_statuses %}
+                                    <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_cryptopayr_refunded_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-underpaid-status">{{ entry_underpaid_status }}</label>
+                        <div class="col-sm-10">
+                            <select name="payment_cryptopayr_underpaid_status_id" id="input-underpaid-status" class="form-select">
+                                {% for order_status in order_statuses %}
+                                    <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_cryptopayr_underpaid_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">{{ text_underpaid_status_help }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-complete-underpaid">{{ entry_complete_underpaid }}</label>
+                        <div class="col-sm-10">
+                            <select name="payment_cryptopayr_complete_underpaid" id="input-complete-underpaid" class="form-select">
+                                <option value="0"{% if not payment_cryptopayr_complete_underpaid %} selected{% endif %}>{{ text_no }}</option>
+                                <option value="1"{% if payment_cryptopayr_complete_underpaid %} selected{% endif %}>{{ text_yes }}</option>
+                            </select>
+                            <div class="form-text">{{ text_complete_underpaid_help }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-status">{{ entry_status }}</label>
+                        <div class="col-sm-10">
+                            <select name="payment_cryptopayr_status" id="input-status" class="form-select">
+                                <option value="1"{% if payment_cryptopayr_status %} selected{% endif %}>{{ text_enabled }}</option>
+                                <option value="0"{% if not payment_cryptopayr_status %} selected{% endif %}>{{ text_disabled }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="input-sort-order">{{ entry_sort_order }}</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="payment_cryptopayr_sort_order" value="{{ payment_cryptopayr_sort_order }}" id="input-sort-order" class="form-control">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{ footer }}

@@ -1,0 +1,32 @@
+<div class="buttons">
+    <div class="text-end">
+        <button type="button" id="button-confirm-cryptopayr" class="btn btn-primary">{{ button_confirm }}</button>
+    </div>
+</div>
+<script type="text/javascript"><!--
+document.getElementById('button-confirm-cryptopayr').addEventListener('click', function () {
+    var button = this;
+    button.disabled = true;
+    button.innerHTML = '<i class="fa fa-circle-notch fa-spin"></i>';
+
+    fetch('{{ action }}', {
+        method: 'GET',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (json) {
+        if (json.state === 'ok' && json.url) {
+            location.href = json.url;
+        } else {
+            alert(json.error || 'Could not start the crypto payment.');
+            button.disabled = false;
+            button.innerHTML = '{{ button_confirm }}';
+        }
+    })
+    .catch(function () {
+        alert('Could not start the crypto payment.');
+        button.disabled = false;
+        button.innerHTML = '{{ button_confirm }}';
+    });
+});
+//--></script>
